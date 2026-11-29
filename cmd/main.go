@@ -2,21 +2,41 @@ package main
 
 import (
 	"fmt"
-	"time"
 	"os"
+	// "os/exec"
+	"time"
 )
 
 func main() {
 	pid := os.Getpid()
 	fmt.Println(pid)
-	arr := make([]byte, 7<<30) // 1 GiB
-	time.Sleep(10*time.Second)
 
-	for i := 0; i < len(arr); i += 4096 {
-		arr[i] = 10
-		fmt.Printf("Touched byte %d\n", i)
-	}
+	// cmd := exec.Command("./cmp/buildV1")
+	// cmd.Stdout = os.Stdout
+	// cmd.Stderr = os.Stderr
+	// cmd.Env = []string{
+	// }
+	// err := cmd.Start()
+	// if err != nil {
+	// 	fmt.Println(err)
+	// }
+
+
+	// fmt.Println("hi there")
+	// CreatePipe()
+	
 
 	time.Sleep(10*time.Minute)
 
+}
+
+func CreatePipe(){
+	
+	r, w, err := os.Pipe()
+	if err != nil {
+		fmt.Println(err)
+	}
+
+	fmt.Println(r)
+	fmt.Println(w)
 }
