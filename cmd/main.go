@@ -3,23 +3,21 @@ package main
 import (
 	"fmt"
 	"os"
-	// "os/exec"
+	"os/exec"
 	"time"
 )
 
 func main() {
-	pid := os.Getpid()
-	fmt.Println(pid)
-
-	// cmd := exec.Command("./cmp/buildV1")
-	// cmd.Stdout = os.Stdout
-	// cmd.Stderr = os.Stderr
-	// cmd.Env = []string{
-	// }
-	// err := cmd.Start()
-	// if err != nil {
-	// 	fmt.Println(err)
-	// }
+	IsChild := os.Getenv("IsChild")
+	if IsChild == "true"{
+		fmt.Println("hi there I am the child")
+		pid := os.Getpid()
+		fmt.Println(pid)
+	}else {
+		pid := os.Getpid()
+		fmt.Println(pid)
+		CreateChild()
+	}
 
 
 	// fmt.Println("hi there")
@@ -39,4 +37,17 @@ func CreatePipe(){
 
 	fmt.Println(r)
 	fmt.Println(w)
+}
+
+func CreateChild() {
+	cmd := exec.Command("./cmp/buildV1")
+	cmd.Stdout = os.Stdout
+	cmd.Stderr = os.Stderr
+	cmd.Env = []string{
+		"IsChild=true",
+	}
+	err := cmd.Start()
+	if err != nil {
+		fmt.Println(err)
+	}
 }
